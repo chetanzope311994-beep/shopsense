@@ -1,0 +1,15 @@
+[project]
+name = "shopsense"
+version = "1.0.0"
+description = "Churn, recommendations and a profit-based A/B test for a simulated online shop."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

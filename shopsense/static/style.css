@@ -1,0 +1,79 @@
+:root {
+  --bg: #f4eff3;
+  --panel: #fffdfe;
+  --ink: #2a1a26;
+  --muted: #6b5966;
+  --line: #dfd3dc;
+  --plum: #5b2a4e;
+  --mark: #8f4a7d;
+  --pale: #cdbcc8;
+  --good: #1f6b45;
+  --bad: #a92b2b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Seravek, "Gill Sans Nova", Calibri, "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1.6rem; line-height: 1.2; text-wrap: balance; max-width: 34ch; }
+h3 { font-size: 1.05rem; }
+.muted, figcaption { color: var(--muted); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; padding: 1rem clamp(1rem, 4vw, 3rem); }
+header p { color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-left: auto; }
+a { color: var(--plum); }
+main { max-width: 1180px; margin: auto; padding: 0 clamp(1rem, 4vw, 3rem) 4rem; display: grid; gap: 1.5rem; }
+section { background: var(--panel); border-radius: 14px; padding: clamp(1.1rem, 3vw, 2rem); display: grid; gap: 1.4rem; min-width: 0; }
+section > * { min-width: 0; }
+.lead { max-width: 68ch; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.75rem 2.5rem; align-items: start; }
+.split > div, figure { display: grid; gap: .7rem; align-content: start; min-width: 0; }
+.good { color: var(--good); } .bad { color: var(--bad); }
+
+.figures { display: flex; flex-wrap: wrap; gap: 1rem 2.75rem; }
+.figures strong { display: block; font-size: 1.75rem; line-height: 1.15; font-weight: 600; }
+.figures span { color: var(--muted); }
+
+input { font: inherit; color: inherit; }
+input[type="range"] { flex: 1; min-width: 8rem; max-width: 24rem; accent-color: var(--plum); }
+input[type="number"] { width: 8rem; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); }
+button { font: inherit; border: 1px solid var(--plum); background: var(--plum); color: #fff; border-radius: 7px; padding: .4rem 1rem; cursor: pointer; }
+button.link { border: 0; background: none; color: var(--plum); text-decoration: underline; padding: 0; }
+:focus-visible { outline: 3px solid #d98a6a; outline-offset: 2px; }
+.control { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+output { font-weight: 600; min-width: 3em; font-variant-numeric: tabular-nums; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .4rem .9rem .4rem 0; border-top: 1px solid var(--line); }
+thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+.cohorts td, .cohorts th { padding: .3rem .4rem; border: 2px solid var(--panel); white-space: nowrap; }
+.cohorts td { text-align: center; }
+
+.bars { display: grid; gap: .65rem; list-style: none; }
+.bars li { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; }
+.bars .track { grid-column: 1 / -1; height: 12px; }
+.bars .fill { height: 100%; background: var(--pale); border-radius: 0 4px 4px 0; }
+.bars .main .fill { background: var(--mark); }
+
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--muted); font-size: 13px; }
+svg .label { fill: var(--ink); }
+svg .grid { stroke: var(--line); }
+svg .zero { stroke: var(--muted); }
+svg .range { stroke: var(--mark); stroke-width: 2; }
+svg .dot { fill: var(--mark); stroke: var(--panel); stroke-width: 2; }
+svg .truth { fill: none; stroke: var(--ink); stroke-width: 2; }
+svg .column { fill: var(--mark); }
+svg .hit { fill: transparent; }
+svg .hit:hover + .column, svg .hit:focus + .column { fill: var(--plum); }
+.readout { min-height: 1.5em; color: var(--muted); }
+
+.recs { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .75rem; list-style: none; }
+.recs li { border: 1px solid var(--line); border-radius: 9px; padding: .7rem .85rem; }
+@media (max-width: 760px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  nav { margin-left: 0; }
+  td { white-space: nowrap; }
+  svg text { font-size: 19px; }
+}

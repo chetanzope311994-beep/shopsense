@@ -1,0 +1,5 @@
+duckdb>=1.1,<2
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+fastapi>=0.115,<1
+uvicorn>=0.30,<1

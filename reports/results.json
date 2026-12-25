@@ -1,0 +1,273 @@
+{
+  "customers": 20000,
+  "seed": 7,
+  "quality": {
+    "raw_rows": 1239287,
+    "repeated_rows": 12270,
+    "missing_product": 4948,
+    "bad_price": 2387,
+    "clean_rows": 1219852
+  },
+  "churn": {
+    "model": "Gradient boosting",
+    "validation_auc": {
+      "Logistic regression": 0.7655420463016197,
+      "Gradient boosting": 0.7658861819254449
+    },
+    "customers": 6140,
+    "churn_rate": 0.46742671009771986,
+    "auc": 0.760389135739326,
+    "baseline_auc": 0.6719811079500049,
+    "interval": {
+      "auc": [
+        0.7485249611460085,
+        0.771661946332661
+      ],
+      "lead": [
+        0.07584651626306779,
+        0.1013580382924203
+      ]
+    },
+    "brier": 0.19701577834286793,
+    "brier_constant": 0.24899679179366213,
+    "top_tenth_churned": 0.8990228013029316,
+    "baseline_top_tenth_churned": 0.737785016286645,
+    "calibration": [
+      {
+        "predicted": 0.14221436859762382,
+        "actual": 0.11074918566775244
+      },
+      {
+        "predicted": 0.23684282907420304,
+        "actual": 0.250814332247557
+      },
+      {
+        "predicted": 0.2988348064358773,
+        "actual": 0.2687296416938111
+      },
+      {
+        "predicted": 0.3546371516703789,
+        "actual": 0.36644951140065146
+      },
+      {
+        "predicted": 0.4111933320003381,
+        "actual": 0.42671009771986973
+      },
+      {
+        "predicted": 0.4765736095684602,
+        "actual": 0.4609120521172638
+      },
+      {
+        "predicted": 0.5516378526857579,
+        "actual": 0.5325732899022801
+      },
+      {
+        "predicted": 0.6334590135833287,
+        "actual": 0.6254071661237784
+      },
+      {
+        "predicted": 0.7295587829276894,
+        "actual": 0.7328990228013029
+      },
+      {
+        "predicted": 0.9009454032887328,
+        "actual": 0.8990228013029316
+      }
+    ],
+    "at_risk": [
+      {
+        "customer_id": 4560,
+        "risk": 0.9210634786194144,
+        "days_since_visit": 34.208333333333336,
+        "orders": 39,
+        "revenue": 2468.41
+      },
+      {
+        "customer_id": 2426,
+        "risk": 0.944604133769378,
+        "days_since_visit": 41.958333333333336,
+        "orders": 32,
+        "revenue": 2177.4900000000002
+      },
+      {
+        "customer_id": 8030,
+        "risk": 0.9639482600809723,
+        "days_since_visit": 42.625,
+        "orders": 40,
+        "revenue": 1889.24
+      },
+      {
+        "customer_id": 4471,
+        "risk": 0.9466033179220107,
+        "days_since_visit": 35.791666666666664,
+        "orders": 21,
+        "revenue": 1575.8799999999997
+      },
+      {
+        "customer_id": 4331,
+        "risk": 0.9674120000210417,
+        "days_since_visit": 44.291666666666664,
+        "orders": 46,
+        "revenue": 1541.09
+      },
+      {
+        "customer_id": 4370,
+        "risk": 0.9714304522609911,
+        "days_since_visit": 54.625,
+        "orders": 33,
+        "revenue": 1428.5300000000004
+      },
+      {
+        "customer_id": 14252,
+        "risk": 0.9702066647711767,
+        "days_since_visit": 72.91666666666667,
+        "orders": 20,
+        "revenue": 1325.3999999999996
+      },
+      {
+        "customer_id": 624,
+        "risk": 0.7327335379196951,
+        "days_since_visit": 20.625,
+        "orders": 28,
+        "revenue": 1665.8200000000002
+      },
+      {
+        "customer_id": 16289,
+        "risk": 0.8429592180005356,
+        "days_since_visit": 32.458333333333336,
+        "orders": 29,
+        "revenue": 1304.1899999999998
+      },
+      {
+        "customer_id": 18180,
+        "risk": 0.6422826934597933,
+        "days_since_visit": 14.333333333333334,
+        "orders": 20,
+        "revenue": 1692.61
+      },
+      {
+        "customer_id": 11835,
+        "risk": 0.9325885631237164,
+        "days_since_visit": 34.541666666666664,
+        "orders": 30,
+        "revenue": 1165.0700000000002
+      },
+      {
+        "customer_id": 476,
+        "risk": 0.6623525172289663,
+        "days_since_visit": 15.541666666666666,
+        "orders": 28,
+        "revenue": 1636.2000000000005
+      }
+    ]
+  },
+  "recommendations": {
+    "customers": 4209,
+    "products": 400,
+    "methods": {
+      "Best sellers": {
+        "hit_rate": 0.1492040864813495,
+        "recall": 0.09127758081785166
+      },
+      "Best sellers in favourite category": {
+        "hit_rate": 0.2874792112140651,
+        "recall": 0.1877162026484906
+      },
+      "Similar shoppers": {
+        "hit_rate": 0.5283915419339511,
+        "recall": 0.38406960044522415
+      }
+    },
+    "lead": {
+      "value": 0.24091233071988596,
+      "interval": [
+        0.22435641162633216,
+        0.2574682498134398
+      ]
+    }
+  },
+  "experiment": {
+    "people": 5343,
+    "offered": 2654,
+    "split_p": 0.6320641968038179,
+    "sales_rate": {
+      "offered": 0.42803315749811605,
+      "not_offered": 0.34734101896615843
+    },
+    "sales": {
+      "value": 0.08069213853195761,
+      "interval": [
+        0.05464428023328499,
+        0.10673999683063023
+      ],
+      "p": 1.2650843705941384e-09
+    },
+    "profit": {
+      "value": -2.0159241114372355,
+      "interval": [
+        -2.489295530124912,
+        -1.5425526927495594
+      ],
+      "p": 0.0
+    },
+    "noise_removed": 0.16662853428434266,
+    "segments": {
+      "Bargain seekers": {
+        "people": 1790,
+        "sales": {
+          "value": 0.1830738325586389,
+          "interval": [
+            0.13798065518734298,
+            0.22816700992993483
+          ],
+          "p": 1.7763568394002505e-15
+        },
+        "profit": {
+          "value": -0.7863412928207802,
+          "interval": [
+            -1.6211691109808601,
+            0.04848652533929976
+          ],
+          "p": 0.03475338724689214
+        },
+        "truth": -0.7998569337932379
+      },
+      "Everyone else": {
+        "people": 3553,
+        "sales": {
+          "value": 0.02925983455550335,
+          "interval": [
+            -0.0024405033781495222,
+            0.06096017248915622
+          ],
+          "p": 0.07043451669143119
+        },
+        "profit": {
+          "value": -2.634731301545645,
+          "interval": [
+            -3.3303535170854146,
+            -1.939109086005875
+          ],
+          "p": 0.0
+        },
+        "truth": -2.239072436340724
+      }
+    },
+    "send_to": [],
+    "truth": {
+      "profit": -1.756909653342409,
+      "sales": 0.08839763334089827
+    },
+    "policy_per_1000": {
+      "Send to everyone": -1756.909653342409,
+      "Send to nobody": 0.0,
+      "Follow the test": 0.0
+    },
+    "discount": 0.15
+  },
+  "experiment_trust": {
+    "rounds": 1000,
+    "false_alarms": 0.044,
+    "coverage": 0.966
+  }
+}
