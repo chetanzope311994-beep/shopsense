@@ -31,6 +31,7 @@ def session(cores: str = "*", memory: str = "2g", partitions: int = 8) -> SparkS
         .config("spark.sql.shuffle.partitions", partitions)
         .config("spark.sql.session.timeZone", "UTC")
         .config("spark.ui.enabled", "false")
+        .config("spark.ui.showConsoleProgress", "false")
         .getOrCreate()
     )
 

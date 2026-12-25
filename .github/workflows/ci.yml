@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -46,6 +47,8 @@ jobs:
           python -c "from pathlib import Path; from shopsense import simulate as s; s.write_raw(s.simulate(2000), Path('data/raw'))"
           python -m shopsense.spark
       - name: Compare speed with DuckDB
+        # Slow, so only on branches or when started by hand.
+        if: github.event_name != 'push' || github.ref_name != 'main'
         run: python -m shopsense.benchmark
 
   docker:

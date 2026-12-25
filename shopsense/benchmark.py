@@ -35,9 +35,8 @@ def run_spark(session, raw: Path) -> int:
     try:
         for name in ("quality", *SUMMARIES):
             tables[name].collect()
-        # The noop sink computes every column without the cost of moving rows to Python.
-        tables["features"].write.format("noop").mode("overwrite").save()
-        return tables["features"].count()
+        # Both engines hand the churn inputs to Python, where the model would use them.
+        return len(tables["features"].collect())
     finally:
         session.catalog.clearCache()
 
