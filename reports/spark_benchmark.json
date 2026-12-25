@@ -1,0 +1,20 @@
+{
+  "cores": 4,
+  "spark": "4.3.0",
+  "duckdb": "1.5.6",
+  "spark_start_seconds": 6.77,
+  "runs": [
+    {
+      "customers": 20000,
+      "events": 1227017,
+      "duckdb_seconds": 0.53,
+      "spark_seconds": 11.13
+    },
+    {
+      "customers": 200000,
+      "events": 12223946,
+      "duckdb_seconds": 4.44,
+      "spark_seconds": 43.97
+    }
+  ]
+}

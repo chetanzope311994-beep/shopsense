@@ -57,6 +57,29 @@ simulate.py ──> raw Parquet log ──> DuckDB (sql/build.sql) ──> churn
 - **Recommendations.** Products are similar when the same people view and buy them. Similarity is reduced when only a few shoppers are shared. Each suggestion names the past item behind it.
 - **Experiment.** One cart per person, so people are independent. CUPED uses the cart's margin, known before the offer, to remove 17% of the noise. The split is checked for lopsidedness, and the two customer groups use wider 97.5% intervals because two looks mean two chances to be fooled.
 
+## Spark version
+
+[`shopsense/spark.py`](shopsense/spark.py) builds the same warehouse and churn inputs with Apache Spark. Tests run both engines on the same raw log and require the same answers.
+
+**Is Spark worth it here?** Not at this size. Median of three runs on one 4-core GitHub server, doing the same job:
+
+| Events | DuckDB | Spark |
+|---|---|---|
+| 1.2 million | **0.5 s** | 11.1 s |
+| 12.2 million | **4.4 s** | 44.0 s |
+
+DuckDB is about 10 times faster even at 12 million events, so it stays the default. Spark is closing the gap: with 10 times more data, DuckDB took 8 times longer and Spark took 4 times longer. Spark's strength is spreading work over many machines when data does not fit on one. That was not tested here.
+
+To run it, install Java 21, then:
+
+```bash
+pip install -r requirements-spark.txt
+python -m shopsense.spark        # after python -m shopsense.run, which creates the raw log
+python -m shopsense.benchmark    # needs about 8 GB of free memory
+```
+
+The job writes Parquet tables to `data/spark`, with events and orders split by month. It is tested on Linux. On Windows, Spark also needs Hadoop's helper files, so WSL is easier.
+
 ## Limits
 
 - Simulated customers are tidier than real ones. Their tastes do not change, so real recommendation gains would be smaller.
